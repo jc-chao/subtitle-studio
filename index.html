@@ -21,8 +21,8 @@
     <h1>Subtitles for your videos, made on your Mac.</h1>
     <p class="lead">Drop in a video and get an <code>.srt</code> subtitle file and a full transcript, saved right next to it.
       Transcription runs on your own computer, so your videos never leave it.</p>
-    <p><a class="button" href="#download">Download for macOS</a></p>
-    <p class="small">Requires a Mac with Apple Silicon (M1 or newer).</p>
+    <p><a class="button" href="#install">Install for macOS</a></p>
+    <p class="small">Requires a Mac with Apple Silicon (M1 or newer), macOS 14 or newer, with at least 8 GB RAM.</p>
   </section>
 
   <section>
@@ -50,9 +50,23 @@
     </div>
   </section>
 
-  <section id="download">
-    <h2>Download</h2>
-    <p>Subtitle Studio is in early testing. The download will be available here soon.</p>
+  <section id="install">
+    <h2>Install</h2>
+    <p class="note">Subtitle Studio is in early testing: the first release is coming soon.</p>
+    <ol class="steps">
+      <li>Open <strong>Terminal</strong>: press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <em>Terminal</em> and press Return.</li>
+      <li>Paste this line and press Return:
+        <div class="cmd">
+          <code id="install-cmd">curl -fsSL https://jc-chao.github.io/subtitle-studio/install.sh | bash</code>
+          <button type="button" id="copy-cmd">Copy</button>
+        </div>
+      </li>
+      <li>The installer checks your Mac, asks whether to download the speech model now (2.5 GB, one time),
+        installs Subtitle Studio in Applications and opens it.</li>
+      <li>Sign in with Google. Your first video each week is free.</li>
+    </ol>
+    <p class="small">Why Terminal instead of a download button? It installs the app and the speech model in one step
+      and checks every file as it downloads. You can <a href="install.sh">read the installer</a> before running it.</p>
   </section>
 </main>
 
@@ -60,5 +74,12 @@
   <p>Questions? Email <a href="mailto:crtvsalt@gmail.com">crtvsalt@gmail.com</a>.</p>
   <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
 </footer>
+<script>
+  document.getElementById('copy-cmd').addEventListener('click', async (e) => {
+    await navigator.clipboard.writeText(document.getElementById('install-cmd').textContent)
+    e.target.textContent = 'Copied ✓'
+    setTimeout(() => { e.target.textContent = 'Copy' }, 2000)
+  })
+</script>
 </body>
 </html>
