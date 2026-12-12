@@ -46,7 +46,7 @@
     The payment provider handles your card details; we never see or store them.</p>
 
   <p><strong>Sign-in sessions.</strong> When you sign in, we give the app a random session token so you stay signed in.
-    The app keeps it encrypted in your Mac's Keychain; our server stores only a one-way hash of it, along with when it was created and last used.</p>
+    The app keeps it in its settings file on your Mac, which only your macOS user account can read; our server stores only a one-way hash of it, along with when it was created and last used.</p>
 
   <p><strong>Server logs.</strong> Like most web services, our server may briefly keep technical logs (such as IP addresses and request times)
     to keep the service running and to prevent abuse.</p>
