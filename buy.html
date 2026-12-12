@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock Subtitle Studio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Inline fallback so the page also looks right when the backend serves it at /buy (no style.css there). */
+  body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .buy { max-width: 520px; margin: 12vh auto; padding: 0 24px; text-align: center; }
+  .buy h1 { font-size: 30px; margin-bottom: 8px; }
+  .buy .muted { color: #6e6e73; }
+  .buy .error { color: #c0392b; }
+  .buy .done { font-size: 48px; }
+  .buy button { font: inherit; font-weight: 600; padding: 12px 22px; border: 0; border-radius: 10px;
+                background: #2f6fde; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="buy">
+  <h1>Subtitle Studio Lifetime</h1>
+  <p class="muted">Unlimited videos, forever. A one-time payment of $15.</p>
+  <div id="status"><p class="muted">Opening the secure checkout…</p></div>
+  <p class="muted" style="font-size:14px">Payments are handled by Paddle, our reseller.
+    <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</main>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // The app opens this page as buy.html?txn=<Paddle transaction>&token=<client-side token>&env=sandbox|production.
+  // The backend created the transaction, tagged with the user's account, so paying here unlocks that account.
+  const params = new URLSearchParams(location.search)
+  const txn = params.get('txn')
+  const token = params.get('token')
+  const status = document.getElementById('status')
+  let completed = false
+
+  function show(html) { status.innerHTML = html }
+
+  function open() {
+    Paddle.Checkout.open({ transactionId: txn, settings: { displayMode: 'overlay', theme: 'light' } })
+  }
+
+  if (!txn || !/^txn_[a-z0-9]+$/.test(txn) || !token || !/^(test|live)_[A-Za-z0-9]+$/.test(token)) {
+    show('<p class="error">This checkout link is incomplete. Please click "Unlock" in the app again.</p>')
+  } else {
+    if (params.get('env') !== 'production') Paddle.Environment.set('sandbox')
+    Paddle.Initialize({
+      token,
+      eventCallback(event) {
+        if (event.name === 'checkout.completed') {
+          completed = true
+          show('<p class="done">🎉</p><h2>Thank you!</h2>' +
+               '<p>Go back to Subtitle Studio: it unlocks within a few seconds.<br>You can close this tab.</p>')
+        } else if (event.name === 'checkout.closed' && !completed) {
+          show('<p class="muted">Checkout closed.</p><p><button id="again">Open checkout again</button></p>')
+          document.getElementById('again').onclick = open
+        } else if (event.name === 'checkout.error') {
+          show('<p class="error">Something went wrong with the checkout. Please try again from the app.</p>')
+        }
+      },
+    })
+    open()
+  }
+</script>
+</body>
+</html>
