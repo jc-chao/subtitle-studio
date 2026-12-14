@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unlock Subtitle Studio</title>
+<title>Unlock Video Subtitle Studio</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -21,8 +21,8 @@
 </head>
 <body>
 <main class="buy">
-  <img src="logo.svg" alt="Subtitle Studio logo" width="80" height="80">
-  <h1>Subtitle Studio Lifetime</h1>
+  <img src="logo.svg" alt="Video Subtitle Studio logo" width="80" height="80">
+  <h1>Video Subtitle Studio Lifetime</h1>
   <p class="muted">Unlimited videos, forever. A one-time payment of $15.</p>
   <div id="status"><p class="muted">Opening the secure checkout…</p></div>
   <p class="muted" style="font-size:14px">Payments are handled by Paddle, our reseller.
@@ -55,7 +55,7 @@
         if (event.name === 'checkout.completed') {
           completed = true
           show('<p class="done">🎉</p><h2>Thank you!</h2>' +
-               '<p>Go back to Subtitle Studio: it unlocks within a few seconds.<br>You can close this tab.</p>')
+               '<p>Go back to Video Subtitle Studio: it unlocks within a few seconds.<br>You can close this tab.</p>')
         } else if (event.name === 'checkout.closed' && !completed) {
           show('<p class="muted">Checkout closed.</p><p><button id="again">Open checkout again</button></p>')
           document.getElementById('again').onclick = open

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Subtitle Studio installer for macOS (Apple Silicon).
+# Video Subtitle Studio installer for macOS (Apple Silicon).
 #
 #   curl -fsSL https://jc-chao.github.io/subtitle-studio/install.sh | bash
 #
@@ -21,7 +21,7 @@ set -euo pipefail
 # ---- Release settings ----
 REPO="jc-chao/subtitle-studio"            # public repo holding the releases
 ASSET="SubtitleStudio-mac-arm64.zip"      # zip attached to each release
-APP_NAME="Subtitle Studio.app"            # the .app inside the zip
+OLD_APP_NAMES=("Subtitle Studio.app")     # earlier names of the app, replaced on update
 APP_URL="${SUBTITLE_STUDIO_APP_URL:-https://github.com/$REPO/releases/latest/download/$ASSET}"   # override: testing
 
 # ---- Speech model (pinned to one Hugging Face commit, checked with SHA-256) ----
@@ -85,21 +85,21 @@ model_present() {
 }
 
 # =====================================================================
-section "Subtitle Studio installer"
+section "Video Subtitle Studio installer"
 
 section "1. Checking your Mac"
-[ "$(uname -s)" = Darwin ] || fail "Subtitle Studio runs on macOS only."
-[ "$(uname -m)" = arm64 ] || fail "Subtitle Studio needs a Mac with Apple Silicon (M1 or newer). This Mac has an Intel processor."
+[ "$(uname -s)" = Darwin ] || fail "Video Subtitle Studio runs on macOS only."
+[ "$(uname -m)" = arm64 ] || fail "Video Subtitle Studio needs a Mac with Apple Silicon (M1 or newer). This Mac has an Intel processor."
 ok "Apple Silicon"
 
 MACOS="$(sw_vers -productVersion)"
-[ "${MACOS%%.*}" -ge "$MIN_MACOS_MAJOR" ] || fail "Subtitle Studio needs macOS $MIN_MACOS_MAJOR or newer. This Mac has macOS $MACOS: update it in System Settings → General → Software Update."
+[ "${MACOS%%.*}" -ge "$MIN_MACOS_MAJOR" ] || fail "Video Subtitle Studio needs macOS $MIN_MACOS_MAJOR or newer. This Mac has macOS $MACOS: update it in System Settings → General → Software Update."
 ok "macOS $MACOS"
 
 RAM_BYTES="$(sysctl -n hw.memsize)"
 RAM_GB=$((RAM_BYTES / 1073741824))
 if [ "$RAM_GB" -lt "$MIN_RAM_GB" ]; then
-  warn "Memory: ${RAM_GB} GB. Subtitle Studio needs at least ${MIN_RAM_GB} GB; transcribing uses about 3 GB."
+  warn "Memory: ${RAM_GB} GB. Video Subtitle Studio needs at least ${MIN_RAM_GB} GB; transcribing uses about 3 GB."
   ask "  Install anyway?" n || fail "Cancelled."
 elif [ "$RAM_GB" -lt "$RECOMMENDED_RAM_GB" ]; then
   ok "Memory: ${RAM_GB} GB (enough; close other big apps while transcribing long videos)"
@@ -149,7 +149,7 @@ elif [ "$MODEL_CHOICE" = yes ]; then
   DO_MODEL=1
 else
   section "2. Speech model"
-  say "  Subtitle Studio turns speech into text on your Mac with a speech model (Parakeet, by NVIDIA)."
+  say "  Video Subtitle Studio turns speech into text on your Mac with a speech model (Parakeet, by NVIDIA)."
   say "  It's a one-time download of $(gb "$MODEL_BYTES"). You can also do it later from the app."
   if [ "$HAVE_TTY" = 0 ] && [ "$ASSUME_YES" = 0 ]; then
     say "  (No keyboard available, so skipping it: the app will download it on first use.)"
@@ -161,16 +161,22 @@ fi
 # ---- App ----
 section "3. Installing the app"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-say "  Downloading Subtitle Studio…"
+say "  Downloading Video Subtitle Studio…"
 curl -fL --progress-bar --retry 3 "$APP_URL" -o "$TMP/$ASSET" || fail "Download failed. Check your internet connection and try again."
 ditto -x -k "$TMP/$ASSET" "$TMP/unzipped"
-[ -d "$TMP/unzipped/$APP_NAME" ] || fail "The download didn't contain $APP_NAME."
+# The .app inside the zip (its name has changed between releases, so don't hard-code it).
+APP_NAME=""
+for f in "$TMP/unzipped"/*.app; do [ -d "$f" ] && APP_NAME="$(basename "$f")" && break; done
+[ -n "$APP_NAME" ] || fail "The download didn't contain the app."
 
-if [ -d "$DEST/$APP_NAME" ]; then
-  osascript -e 'quit app "Subtitle Studio"' >/dev/null 2>&1 || true
-  sleep 1
-  rm -rf "$DEST/$APP_NAME"
-fi
+# Replace the installed copy, under its current or an earlier name.
+for name in "$APP_NAME" "${OLD_APP_NAMES[@]}"; do
+  if [ -d "$DEST/$name" ]; then
+    osascript -e "quit app \"${name%.app}\"" >/dev/null 2>&1 || true
+    sleep 1
+    rm -rf "${DEST:?}/$name"
+  fi
+done
 mkdir -p "$DEST"
 mv "$TMP/unzipped/$APP_NAME" "$DEST/"
 APP="$DEST/$APP_NAME"
@@ -220,5 +226,5 @@ say "  subtitle files (small) plus temporary audio (about 2 MB per minute of vid
 if ! model_present; then
   say "  The speech model isn't downloaded yet: the app will offer to download it (Settings → Download model)."
 fi
-say "  Opening Subtitle Studio. Sign in with Google to start: your first video each week is free."
+say "  Opening Video Subtitle Studio. Sign in with Google to start: your first video each week is free."
 open "$APP"
