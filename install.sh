@@ -226,5 +226,9 @@ say "  subtitle files (small) plus temporary audio (about 2 MB per minute of vid
 if ! model_present; then
   say "  The speech model isn't downloaded yet: the app will offer to download it (Settings → Download model)."
 fi
-say "  Opening Video Subtitle Studio. Sign in with Google to start: your first video each week is free."
-open "$APP"
+if [ -n "${SUBTITLE_STUDIO_NO_OPEN:-}" ]; then   # testing: install only
+  say "  Installed. Open Video Subtitle Studio from $DEST."
+else
+  say "  Opening Video Subtitle Studio. Sign in with Google to start: your first video each week is free."
+  open "$APP"
+fi
