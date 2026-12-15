@@ -78,3 +78,5 @@ kbd { font: inherit; font-size: .85em; border: 1px solid var(--line); border-bot
   .compare { font-size: 14px; }
   .compare th, .compare td { padding: 8px 6px; }
 }
+.cta { margin-top: 24px; }
+section { scroll-margin-top: 12px; }

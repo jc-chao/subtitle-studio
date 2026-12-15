@@ -43,6 +43,24 @@
     </div>
   </section>
 
+  <section id="install">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>Open <strong>Terminal</strong>: press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <em>Terminal</em> and press Return.</li>
+      <li>Paste this line and press Return:
+        <div class="cmd">
+          <code id="install-cmd">curl -fsSL https://jc-chao.github.io/subtitle-studio/install.sh | bash</code>
+          <button type="button" id="copy-cmd">Copy</button>
+        </div>
+      </li>
+      <li>The installer checks your Mac, asks whether to download the speech model now (2.5 GB, one time),
+        installs Video Subtitle Studio in Applications and opens it.</li>
+      <li>Sign in with Google. Your first video each week is free.</li>
+    </ol>
+    <p class="small">Why Terminal instead of a download button? It installs the app and the speech model in one step
+      and checks every file as it downloads. You can <a href="install.sh">read the installer</a> before running it.</p>
+  </section>
+
   <!-- Demo video. To add it: replace VIDEO_ID with the part after "watch?v=" in the YouTube link,
        remove the two comment lines around the section, and add a line about the embedded YouTube player
        to privacy.html. youtube-nocookie.com doesn't set YouTube cookies until the visitor presses play.
@@ -145,25 +163,9 @@
         <p>Unlimited videos, forever. No subscription.</p>
       </div>
     </div>
+    <p class="cta"><a class="button" href="#install">Install for macOS</a></p>
   </section>
 
-  <section id="install">
-    <h2>Install</h2>
-    <ol class="steps">
-      <li>Open <strong>Terminal</strong>: press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <em>Terminal</em> and press Return.</li>
-      <li>Paste this line and press Return:
-        <div class="cmd">
-          <code id="install-cmd">curl -fsSL https://jc-chao.github.io/subtitle-studio/install.sh | bash</code>
-          <button type="button" id="copy-cmd">Copy</button>
-        </div>
-      </li>
-      <li>The installer checks your Mac, asks whether to download the speech model now (2.5 GB, one time),
-        installs Video Subtitle Studio in Applications and opens it.</li>
-      <li>Sign in with Google. Your first video each week is free.</li>
-    </ol>
-    <p class="small">Why Terminal instead of a download button? It installs the app and the speech model in one step
-      and checks every file as it downloads. You can <a href="install.sh">read the installer</a> before running it.</p>
-  </section>
 </main>
 
 <footer>
