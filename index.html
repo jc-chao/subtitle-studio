@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Subtitle Studio: subtitles for your videos, made on your Mac</title>
-<meta name="description" content="Drop in a video, get subtitles. Transcription runs on your own Mac, so your videos never leave it.">
+<title>Video Subtitle Studio: fast, private subtitles made on your Mac</title>
+<meta name="description" content="Subtitles in seconds, made on your Mac. Fast, private and secure: your videos are never uploaded. 25 languages, detected automatically. $15 once.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -18,11 +18,108 @@
 <main>
   <section class="hero">
     <img class="hero-logo" src="logo.svg" alt="Video Subtitle Studio logo" width="96" height="96">
-    <h1>Subtitles for your videos, made on your Mac.</h1>
-    <p class="lead">Drop in a video and get an <code>.srt</code> subtitle file and a full transcript, saved right next to it.
-      Transcription runs on your own computer, so your videos never leave it.</p>
-    <p><a class="button" href="#install">Install for macOS</a></p>
+    <h1>Subtitles in seconds.<br>Your videos never leave your Mac.</h1>
+    <p class="lead">Drop in a video and get subtitles and a full transcript, made entirely on your own computer.
+      No uploads, no waiting on a server, none of your files stored in anyone's cloud.</p>
+    <p><a class="button" href="#install">Install for macOS</a> <a class="button ghost" href="#why">Why it's different</a></p>
     <p class="small">Requires a Mac with Apple Silicon (M1 or newer), macOS 14 or newer, with at least 8 GB RAM.</p>
+
+    <div class="highlights">
+      <div class="highlight">
+        <span class="icon" aria-hidden="true">⚡</span>
+        <strong>Low latency</strong>
+        <span>A 10-minute video in about 12 seconds.</span>
+      </div>
+      <div class="highlight">
+        <span class="icon" aria-hidden="true">🔒</span>
+        <strong>Never leaves your laptop</strong>
+        <span>Your videos and audio are never uploaded.</span>
+      </div>
+      <div class="highlight">
+        <span class="icon" aria-hidden="true">🌍</span>
+        <strong>25 languages</strong>
+        <span>Detected automatically.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo video. To add it: replace VIDEO_ID with the part after "watch?v=" in the YouTube link,
+       remove the two comment lines around the section, and add a line about the embedded YouTube player
+       to privacy.html. youtube-nocookie.com doesn't set YouTube cookies until the visitor presses play.
+  <section id="demo">
+    <h2>See it in action</h2>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Video Subtitle Studio demo"
+        loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>
+  -->
+
+  <section id="why">
+    <h2>Why Video Subtitle Studio</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>⚡ Fast, with low latency</h3>
+        <p>The speech model runs directly on your Mac's Apple Silicon chip. A 10-minute video is transcribed in
+          about 12 seconds in our tests. There's no upload, no queue and no download back, so it doesn't matter
+          how fast your internet is.</p>
+      </div>
+      <div class="feature">
+        <h3>💻 Never leaves your laptop</h3>
+        <p>Your video, its audio, the subtitles and the transcript stay on your computer from start to finish.
+          We never receive them, see them or store them.</p>
+      </div>
+      <div class="feature">
+        <h3>🔒 Secure by design</h3>
+        <p>What's never uploaded can't leak. No cloud copy, no third-party AI service listening in, nothing to
+          delete later. Safe for unreleased videos, client work, interviews and anything under NDA.</p>
+      </div>
+      <div class="feature">
+        <h3>🌍 25 languages, detected automatically</h3>
+        <p>English and 24 European languages. Just drop in the video: the app works out the language by itself,
+          with punctuation and capital letters included.</p>
+      </div>
+      <div class="feature">
+        <h3>🎬 Ready for any platform</h3>
+        <p>A standard <code>.srt</code> subtitle file for YouTube, Vimeo, Premiere Pro, Final Cut Pro, DaVinci
+          Resolve and video players. Plus a readable transcript and word-by-word timings.</p>
+      </div>
+      <div class="feature">
+        <h3>💳 Pay once, own it</h3>
+        <p>One free video every week. Unlimited videos for a one-time $15. No subscription, no per-minute fees,
+          no credits running out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>On your Mac vs. in the cloud</h2>
+    <table class="compare">
+      <thead>
+        <tr><th></th><th>Typical online subtitle service</th><th>Video Subtitle Studio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Your video is uploaded</td><td>Yes, to their servers</td><td class="yes">Never</td></tr>
+        <tr><td>Waiting</td><td>Upload, queue, then processing</td><td class="yes">Starts instantly, about 12 s for 10 min</td></tr>
+        <tr><td>Copies of your files</td><td>Stored on someone else's servers</td><td class="yes">Only on your Mac</td></tr>
+        <tr><td>Price</td><td>Monthly subscription or per minute</td><td class="yes">Free weekly, or $15 once</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="languages">
+    <h2>Languages</h2>
+    <p>Speak any of these and the app recognises the language automatically:</p>
+    <ul class="langs">
+      <li>English</li><li>Spanish</li><li>French</li><li>German</li><li>Italian</li><li>Portuguese</li>
+      <li>Dutch</li><li>Polish</li><li>Russian</li><li>Ukrainian</li><li>Swedish</li><li>Danish</li>
+      <li>Finnish</li><li>Czech</li><li>Slovak</li><li>Slovenian</li><li>Croatian</li><li>Bulgarian</li>
+      <li>Romanian</li><li>Hungarian</li><li>Greek</li><li>Estonian</li><li>Latvian</li><li>Lithuanian</li>
+      <li>Maltese</li>
+    </ul>
+    <p class="small">Not supported yet: Chinese, Japanese, Korean, Arabic, Hindi and other languages outside this list.
+      Try your language with the free weekly video before you buy.</p>
   </section>
 
   <section>
