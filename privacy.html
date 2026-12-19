@@ -16,7 +16,7 @@
 
 <main class="doc">
   <h1>Privacy Policy</h1>
-  <p class="small">Last updated: 12 December 2026</p>
+  <p class="small">Last updated: 19 December 2026</p>
 
   <p>Video Subtitle Studio ("the app", "we") is a Mac app that makes subtitles for your videos.
     This policy explains what information we collect, why, and what we do with it.</p>
@@ -24,6 +24,8 @@
   <h2>The short version</h2>
   <ul>
     <li>Your videos, audio, subtitles and transcripts <strong>stay on your Mac</strong>. We never upload them, see them or store them.</li>
+    <li>The one exception is optional: if you use step 3 (title and description), the <strong>subtitle text</strong> of that video is sent
+      through our server to Google's Gemini AI. Your video and audio are never sent. See <a href="#step3">Step 3</a> below.</li>
     <li>We store your Google account's name, email address and ID, so you can sign in and so we know whether you've used your free video or bought the lifetime unlock.</li>
     <li>We don't sell your information, show ads or share it for marketing.</li>
   </ul>
@@ -48,19 +50,38 @@
   <p><strong>Sign-in sessions.</strong> When you sign in, we give the app a random session token so you stay signed in.
     The app keeps it in its settings file on your Mac, which only your macOS user account can read; our server stores only a one-way hash of it, along with when it was created and last used.</p>
 
+  <p><strong>Step 3 records.</strong> Each time you generate a title and description, we record the date and time, so we can apply
+    the weekly limit. We don't record the subtitle text, the video's name or the result.</p>
+
   <p><strong>Server logs.</strong> Like most web services, our server may briefly keep technical logs (such as IP addresses and request times)
     to keep the service running and to prevent abuse.</p>
 
   <h2>What stays on your Mac</h2>
-  <p>Transcription runs entirely on your own computer. Your video and audio files, and the subtitle, transcript and timestamp files the app
-    creates, are never sent to us or to anyone else.</p>
+  <p>Transcription runs entirely on your own computer. Your video and audio files, and the subtitle and transcript files the app
+    creates, are never sent to us or to anyone else, except the subtitle text you choose to send in step 3 (below).</p>
   <p>The first time you use the app, it downloads the speech recognition model from Hugging Face (huggingface.co).
     Like any download, Hugging Face can see your IP address; no other information is sent.</p>
+
+  <h2 id="step3">Step 3: title and description (optional)</h2>
+  <p>When you click <em>Generate title &amp; description</em>, or turn on the setting that does it automatically when a video finishes,
+    the app sends that video's subtitle text, with its timings and the video's file name, to our server. Our server passes it to
+    <strong>Google's Gemini API</strong>, returns the suggestions to the app, and doesn't keep the text. The app saves the result as a
+    <code>.txt</code> file next to your subtitles.</p>
+  <p>We use Gemini's free tier. Under Google's terms, Google may use the text sent to it and the answers to improve its products,
+    and human reviewers may read them (Google first disconnects them from our account). So <strong>don't use step 3 for videos whose
+    subtitles contain private or sensitive information.</strong> See <a href="https://ai.google.dev/gemini-api/terms">Google's Gemini API terms</a>
+    and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+  <p><strong>Where it's offered.</strong> Google doesn't allow its free tier for people in the European Economic Area, Switzerland or the
+    United Kingdom, or in countries where Gemini isn't offered. To check, our server looks up the country of your IP address in a copy of
+    DB-IP's country database kept on our server (nothing is sent to anyone else), and the app also sends your Mac's region setting
+    (such as "US"). Neither is stored. Where step 3 isn't offered, the rest of the app works as usual.
+    IP geolocation by <a href="https://db-ip.com">DB-IP</a>.</p>
 
   <h2>How we use your information</h2>
   <ul>
     <li>to sign you in and keep you signed in</li>
     <li>to apply the free plan (1 video every 7 days) and unlock unlimited use after you pay</li>
+    <li>to create a title and description when you ask for one (step 3), and to check that it's offered where you are</li>
     <li>to reply when you contact us</li>
     <li>to keep the service secure and prevent abuse</li>
   </ul>
@@ -71,7 +92,7 @@
   <h2>Who we share it with</h2>
   <p>We don't sell or rent your information. We use a few service providers to run the app, and they process data only on our behalf:</p>
   <ul>
-    <li><strong>Google</strong>, for sign-in.</li>
+    <li><strong>Google</strong>, for sign-in, and for step 3 (Gemini), only when you use it.</li>
     <li><strong>Neon</strong> (neon.tech), which hosts our database.</li>
     <li>our hosting provider, which runs our server.</li>
     <li>our payment provider, when you buy the lifetime unlock.</li>
@@ -95,7 +116,8 @@
     No system is perfectly secure, but we keep what we store to the minimum needed to run the app.</p>
 
   <h2>Children</h2>
-  <p>Video Subtitle Studio is not intended for children under 13, and we don't knowingly collect their information.</p>
+  <p>Video Subtitle Studio is not intended for children under 13, and we don't knowingly collect their information.
+    Step 3 (title and description) is only for people 18 and over.</p>
 
   <h2>Changes to this policy</h2>
   <p>If we change this policy, we'll update the date at the top of this page. For important changes, we'll let you know in the app.</p>
