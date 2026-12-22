@@ -16,7 +16,7 @@
 
 <main class="doc">
   <h1>Privacy Policy</h1>
-  <p class="small">Last updated: 19 December 2026</p>
+  <p class="small">Last updated: 22 December 2026</p>
 
   <p>Video Subtitle Studio ("the app", "we") is a Mac app that makes subtitles for your videos.
     This policy explains what information we collect, why, and what we do with it.</p>
@@ -51,7 +51,7 @@
     The app keeps it in its settings file on your Mac, which only your macOS user account can read; our server stores only a one-way hash of it, along with when it was created and last used.</p>
 
   <p><strong>Step 3 records.</strong> Each time you generate a title and description, we record the date and time, so we can apply
-    the weekly limit. We don't record the subtitle text, the video's name or the result.</p>
+    the weekly limit. We don't record the subtitle text, your instructions, the video's name or the result.</p>
 
   <p><strong>Server logs.</strong> Like most web services, our server may briefly keep technical logs (such as IP addresses and request times)
     to keep the service running and to prevent abuse.</p>
@@ -64,9 +64,10 @@
 
   <h2 id="step3">Step 3: title and description (optional)</h2>
   <p>When you click <em>Generate title &amp; description</em>, or turn on the setting that does it automatically when a video finishes,
-    the app sends that video's subtitle text, with its timings and the video's file name, to our server. Our server passes it to
+    the app sends that video's subtitle text, with its timings and the video's file name, and the instructions you wrote in
+    step 3 (if any), to our server. Our server passes it to
     <strong>Google's Gemini API</strong>, returns the suggestions to the app, and doesn't keep the text. The app saves the result as a
-    <code>.txt</code> file next to your subtitles.</p>
+    <code>.txt</code> file next to your subtitles. Your instructions are saved only in the app's settings on your Mac.</p>
   <p>We use Gemini's free tier. Under Google's terms, Google may use the text sent to it and the answers to improve its products,
     and human reviewers may read them (Google first disconnects them from our account). So <strong>don't use step 3 for videos whose
     subtitles contain private or sensitive information.</strong> See <a href="https://ai.google.dev/gemini-api/terms">Google's Gemini API terms</a>
