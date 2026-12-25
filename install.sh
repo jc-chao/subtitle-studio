@@ -89,8 +89,8 @@ section "Video Subtitle Studio installer"
 
 section "1. Checking your Mac"
 [ "$(uname -s)" = Darwin ] || fail "Video Subtitle Studio runs on macOS only."
-[ "$(uname -m)" = arm64 ] || fail "Video Subtitle Studio needs a Mac with Apple Silicon (M1 or newer). This Mac has an Intel processor."
-ok "Apple Silicon"
+[ "$(uname -m)" = arm64 ] || fail "Video Subtitle Studio needs a Mac with an M1 chip or newer (M1, M2, M3, M4). This Mac has an Intel processor."
+ok "M-series chip (M1 or newer)"
 
 MACOS="$(sw_vers -productVersion)"
 [ "${MACOS%%.*}" -ge "$MIN_MACOS_MAJOR" ] || fail "Video Subtitle Studio needs macOS $MIN_MACOS_MAJOR or newer. This Mac has macOS $MACOS: update it in System Settings → General → Software Update."
