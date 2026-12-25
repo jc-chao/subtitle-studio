@@ -226,9 +226,18 @@ say "  subtitle files (small) plus temporary audio (about 2 MB per minute of vid
 if ! model_present; then
   say "  The speech model isn't downloaded yet: the app will offer to download it (Settings → Download model)."
 fi
+say ""
+say "  Video Subtitle Studio is installed in ${DEST}."
+say "  To open it any time:"
+say "    • Spotlight: press ⌘ Space, type \"Video Subtitle Studio\", press Return"
+say "    • Finder: open ${DEST}, double-click Video Subtitle Studio"
+say "    • Terminal: copy and run this line:"
+say "        open \"$APP\""
+say "  Tip: while it's open, right-click its icon in the Dock → Options → Keep in Dock."
+say ""
 if [ -n "${SUBTITLE_STUDIO_NO_OPEN:-}" ]; then   # testing: install only
-  say "  Installed. Open Video Subtitle Studio from $DEST."
+  say "  Installed (not opened, as asked)."
 else
-  say "  Opening Video Subtitle Studio. Sign in with Google to start: your first video each week is free."
+  say "  Opening it now. Sign in with Google to start: your first video each week is free."
   open "$APP"
 fi
